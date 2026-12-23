@@ -123,7 +123,8 @@ function dot(x,y,r){g.beginPath();g.arc(x,y,r,0,7);g.fill()}
 // 始点の引出線 → 寸法線 → 終点の引出線 の順に引き、寸法線が半分を過ぎたら数字がパッと出る
 function ease(q){q=Math.max(0,Math.min(1,q));return q<.5?4*q*q*q:1-Math.pow(2-2*q,3)/2}
 function dim(x0,y0,x1,y1,nx,ny,s,q){if(q<0)return;var m=G.a<250,I=m?10:20,O=m?38:64,f=m?17:22,a=ease(q/.2),b=ease((q-.2)/.6),c=ease((q-.8)/.2);
- if(q<1)C=c>0?[x1+nx*(O-(O-I)*c),y1+ny*(O-(O-I)*c)]:[x0+(x1-x0)*b+nx*(I+(O-I)*a),y0+(y1-y0)*b+ny*(I+(O-I)*a)];
+ // カーソルが引くのは長い線だけ。短い引出線はひとりでに伸びる
+ if(q>=.2&&q<=.8)C=[x0+(x1-x0)*b+nx*O,y0+(y1-y0)*b+ny*O];
  g.strokeStyle=g.fillStyle='#fff';g.lineWidth=1;seg(x0+nx*I,y0+ny*I,x0+nx*(I+(O-I)*a),y0+ny*(I+(O-I)*a));if(b<=0)return;
  x0+=nx*O;y0+=ny*O;x1+=nx*O;y1+=ny*O;var ex=x0+(x1-x0)*b,ey=y0+(y1-y0)*b;seg(x0,y0,ex,ey);dot(x0,y0,2.5);dot(ex,ey,2.5);
  if(c>0)seg(x1,y1,x1-nx*(O-I)*c,y1-ny*(O-I)*c);if(b<.5)return;
@@ -149,8 +150,8 @@ function golden(t){var a=G.a,x=G.x,y=G.y,w=a*PHI,X=x,Y=y,A=w,B=a,n=8,Q=[],i,S=[x
  z=C;move(t,0,T[0],[x+a*.3,y+a+34],S);if(z)move(t,T[n],2.95,z,S);
  var u=ease((t-2.95)/1.7)*n;
  if(u){g.strokeStyle='#1f2a30';g.lineWidth=2;g.lineJoin='round';g.beginPath();for(i=0;i<n&&u>i;i++){e=Q[i][5]+Math.PI/2*Math.min(1,u-i);g.arc(Q[i][3],Q[i][4],Q[i][2],Q[i][5],e);C=[Q[i][3]+Q[i][2]*Math.cos(e),Q[i][4]+Q[i][2]*Math.sin(e)]}g.stroke()}
- var I=a<250?10:20;z=C;if(z)move(t,4.65,5,z,[x-I,y+a]);
- dim(x,y+a,x,y,-1,0,'1',(t-5)/.85);move(t,5.85,6,[x-I,y],[x,y-I]);dim(x,y,x+w,y,0,-1,'1.618',(t-6)/.95);if(t>=6.95)C=[x+w,y-I];cursor(t)}
+ var O=a<250?38:64;z=C;if(z)move(t,4.65,5.17,z,[x-O,y+a]);move(t,5.68,6.19,[x-O,y],[x,y-O]);if(t>=6.76)C=[x+w,y-O];
+ dim(x,y+a,x,y,-1,0,'1',(t-5)/.85);dim(x,y,x+w,y,0,-1,'1.618',(t-6)/.95);cursor(t)}
 // 描く（〜END）→ 完成を見せる（〜HOLD）→ ふわっと消える（〜LOOP）→ 最初から
 function now(){return still?END:(performance.now()-t0)/1000%LOOP}
 function draw(){var t=now();g.clearRect(0,0,W,H);golden(t);done=t>=END}
