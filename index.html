@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RiCAD</title>
+<meta name="description" content="Free 2D CAD. No sign-up.">
+<meta property="og:title" content="RiCAD"><meta property="og:description" content="Free 2D CAD. No sign-up.">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,500;125,800&family=Noto+Sans+JP:wght@500;900&family=Noto+Sans+KR:wght@500;900&family=Noto+Sans+SC:wght@500;900&display=swap" rel="stylesheet">
+<style>
+/* 最初の画面で黄金比の作図が自動で進む。特徴の3つはチェックマークと言葉だけのカード。動きはつけない。背景は全面が黒に薄いグリッドで、黒背景用のロゴを載せる。アクセントは緑だけ（赤はロゴの中だけ） */
+:root{color-scheme:light;--teal:#4eccbf;--mint:#8bdfd6;--ink:#1f2a30;--white:#fff;--bg:#0e1315;--cjk:"Noto Sans JP";
+ --f:Archivo,var(--cjk),"Yu Gothic UI","Hiragino Sans","Segoe UI",sans-serif;--g:clamp(18px,4vw,56px)}
+:lang(ko){--cjk:"Noto Sans KR","Malgun Gothic"}:lang(zh){--cjk:"Noto Sans SC","Microsoft YaHei"}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(#ffffff0e 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,#ffffff0e 1px,transparent 1px) 0 0/40px 40px,var(--bg);color:#fff;font:500 17px/1.5 var(--f);font-stretch:125%;overflow-x:hidden}
+h1,h2,p,ul{margin:0;padding:0}
+:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.hero{position:relative;padding:0 var(--g) clamp(120px,20vw,300px)}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+.hero>:not(#cv){position:relative}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+nav img{--h:clamp(44px,14vw,92px);display:block;height:var(--h);width:auto;margin-left:calc(var(--h)/-6)}
+select{appearance:none;-webkit-appearance:none;field-sizing:content;box-sizing:border-box;height:44px;margin:0;font:inherit;font-size:15px;line-height:20px;color:inherit;border:2px solid #ffffff80;border-radius:99px;padding:1px 40px 0 18px;cursor:pointer;transition:background-color .15s,border-color .15s;
+ background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.500 1.750L6 6.250l4.500-4.500'/%3E%3C/svg%3E") no-repeat right 16px center}select.ptr{outline:none}
+option{color:var(--ink);background:#fff}
+.lead{display:grid;align-items:center;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 5vw;padding:clamp(28px,5vw,72px) 0 clamp(36px,5vw,72px)}
+h1{font-weight:800;font-size:clamp(52px,9.4vw,152px);line-height:.95;letter-spacing:-.045em;white-space:pre-line}
+:lang(ja) h1,:lang(zh) h1,:lang(ko) h1{font-weight:900;font-size:clamp(44px,7.4vw,118px);line-height:1.12;letter-spacing:-.05em}
+:lang(ja) h1{font-size:min(6vw,115px);white-space:nowrap}
+:lang(fr) h1,:lang(de) h1{font-size:clamp(44px,7.3vw,118px)}
+.sub{font-size:clamp(19px,1.9vw,27px);margin:26px 0 30px}
+.stage{min-height:min(32vw,460px)}
+.dls{position:relative;display:flex;flex-wrap:wrap;gap:12px}
+.dl,.soon{display:inline-flex;align-items:center;gap:12px;font:inherit;font-weight:800;font-size:18px;line-height:1.2;min-height:64px;padding:12px 28px;border-radius:99px;border:2px solid var(--teal)}
+.dl{background:var(--teal);color:var(--ink);text-decoration:none;transition:background .15s,border-color .15s,color .15s}
+@media(hover:hover){.dl:hover{background:#fff;border-color:#fff}select:hover{background-color:#ffffff24;border-color:#fff}#pop button:hover{background:#1f2a3014}}
+/* 文字の上下の空きをそろえる微調整（書体ごとに重心が違うため） */
+.dl span,.soon span,.soon small,.card p{position:relative;top:1px}:lang(ja) .dl span,:lang(zh) .dl span,:lang(ko) .dl span,:lang(ja) .soon small,:lang(zh) .soon small,:lang(ko) .soon small{top:2px}
+/* 文字の余白を大文字の上下で切り落とし、アイコンと同じ中心線にそろえる（対応していないブラウザは上の微調整のまま） */
+@supports(text-box:trim-both cap alphabetic){.dls span,.dls small{text-box:trim-both cap alphabetic;top:0!important}}
+.soon{background:transparent;color:#fff;border-color:#ffffff80}
+.soon small{font-size:14px;font-weight:500}
+svg.os{width:20px;height:20px;flex:none;fill:currentColor}svg.os.ap{width:23px;height:23px;margin:-3px -1px 0}
+.meta{font-size:14px;margin-top:16px}
+.shot{position:relative;z-index:1;padding:0 var(--g) clamp(48px,8vw,120px);margin-top:calc(-1*clamp(90px,16vw,250px))}
+.shot img{display:block;width:100%;max-width:1500px;height:auto;margin:auto;border-radius:clamp(6px,.9vw,14px);box-shadow:0 0 0 1px #ffffff26}
+.feat{position:relative;z-index:2;max-width:calc(1500px + 2*var(--g));margin:auto;padding:0 var(--g) clamp(56px,8vw,120px)}
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
+.card{display:flex;align-items:center;justify-content:center;gap:clamp(10px,.95vw,16px);min-width:0;padding:clamp(22px,2.4vw,36px) clamp(14px,1.5vw,26px);border-radius:clamp(18px,1.8vw,26px);background:#1a2226;color:#fff}
+.card svg{flex:none;display:block;overflow:visible;width:clamp(24px,1.9vw,30px);aspect-ratio:1;fill:var(--teal)}.card path{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.card p{min-width:0;word-break:keep-all;font-size:clamp(15px,1.28vw,22px);line-height:1.35}
+.end{position:relative;z-index:2;color:#fff;padding:clamp(24px,3vw,48px) var(--g) 28px}
+.end h2{font-weight:800;font-size:clamp(36px,5vw,84px);line-height:1;letter-spacing:-.045em;margin-bottom:34px;text-wrap:balance}
+footer img{display:block;height:44px;width:auto;margin-left:-7px}
+footer{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px 28px;font-size:13px;margin-top:clamp(56px,8vw,120px)}
+#pop{position:fixed;z-index:9;right:20px;bottom:20px;width:min(400px,calc(100vw - 40px));background:#fff;color:var(--ink);border-radius:18px;padding:22px 56px 22px 24px;box-shadow:0 16px 50px #0006}
+#pop[hidden]{display:none}#pop strong{display:block;font-weight:800;font-size:20px;line-height:1.35}#pop p{font-size:14px;margin-top:8px}
+#pop button{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;border-radius:50%;padding:0;display:grid;place-items:center;background:none;cursor:pointer;color:inherit}#pop svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@media(max-width:960px){.bento{grid-template-columns:1fr}.card{justify-content:flex-start;padding:22px;gap:16px}.card p{font-size:18px}}
+@media(max-width:760px){:lang(ja) h1{font-size:11.4vw}.lead{grid-template-columns:1fr}.stage{min-height:300px}.dls>*{flex:1 1 100%;justify-content:center}}
+@media(max-width:420px){.dl,.soon{padding:12px 14px;gap:10px;font-size:clamp(15px,4.4vw,18px)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="w" viewBox="0 0 4875 4875"><path d="M0 0h2311v2311H0zM2564 0h2311v2311H2564zM0 2564h2311v2311H0zM2564 2564h2311v2311H2564z"/></symbol><symbol id="m" viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.960-1.040-2.040.027-3.910 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.090 1.013 1.454 2.208 3.090 3.792 3.039 1.520-.065 2.090-.987 3.935-.987 1.831 0 2.350.987 3.960.948 1.637-.026 2.676-1.480 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.220-4.857-.026-3.040 2.480-4.494 2.597-4.559-1.429-2.090-3.623-2.324-4.390-2.376-2-.156-3.675 1.090-4.610 1.090zM15.530 3.830c.843-1.012 1.400-2.427 1.245-3.830-1.207.052-2.662.805-3.532 1.818-.780.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></symbol></svg>
+<div class="hero">
+ <canvas id="cv" aria-hidden="true"></canvas>
+ <nav><img src="img/logo_dark.svg" alt="RiCAD" width="311" height="92"><select id="lang" aria-label="Language"></select></nav>
+ <div class="lead"><div>
+  <h1 data-t="h1">Open it.
+Draw.</h1>
+  <p class="sub" data-t="sub">Free 2D CAD. No sign-up.</p>
+  <div class="dls"><a class="dl" href="https://github.com/zoukun-design/ricad-download/releases/latest/download/RiCAD-Setup.exe" download><svg class="os"><use href="#w"/></svg><span data-t="win">Download for Windows</span></a><!--mac--><a class="dl mac" href="https://github.com/zoukun-design/ricad-download/releases/latest/download/RiCAD.dmg" download><svg class="os ap"><use href="#m"/></svg><span data-t="mac">Download for Mac</span></a><!--/mac--></div>
+  <p class="meta">Windows 10 / 11 · <span data-v="size">98MB</span><!--macmeta--> / macOS 13+ · 211MB<!--/macmeta--><span data-t="ui"></span></p>
+ </div><div class="stage"></div></div>
+</div>
+<div class="shot"><img src="img/screen.png" width="1859" height="1130" alt="RiCAD"></div>
+<div class="feat"><div class="bento">
+ <div class="card"><svg viewBox="-1 -1 26 26" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M7 12l3.400 3.400L17 8.600"/></svg><p data-t="z1">Free</p></div>
+ <div class="card"><svg viewBox="-1 -1 26 26" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M7 12l3.400 3.400L17 8.600"/></svg><p data-t="z2">No sign-up</p></div>
+ <div class="card"><svg viewBox="-1 -1 26 26" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M7 12l3.400 3.400L17 8.600"/></svg><p data-t="z3">Exports DXF PDF SVG PNG</p></div>
+</div></div>
+<div class="end"><h2 data-t="end">Start drawing.</h2>
+ <div class="dls"><a class="dl" href="https://github.com/zoukun-design/ricad-download/releases/latest/download/RiCAD-Setup.exe" download><svg class="os"><use href="#w"/></svg><span data-t="win">Download for Windows</span></a><!--mac--><a class="dl mac" href="https://github.com/zoukun-design/ricad-download/releases/latest/download/RiCAD.dmg" download><svg class="os ap"><use href="#m"/></svg><span data-t="mac">Download for Mac</span></a><!--/mac--></div>
+ <footer><img src="img/logo_dark.svg" alt="RiCAD" width="149" height="44"><span><span data-v="version">0.55.0</span></span></footer>
+</div>
+<div id="pop" role="status" hidden><strong data-t="p1"></strong><p data-t="p2"></p><button aria-label="Close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},L={
+en:['English','Open it.\nDraw.','Free 2D CAD. No sign-up.','Download for Windows','Coming soon',' · App in Japanese','Free','No sign-up','Exports DXF PDF SVG PNG','Start drawing.','Open RiCAD-Setup.exe','Windows warning? More info → Run anyway','Download for Mac','Open RiCAD.dmg','Drag RiCAD to Applications. Blocked? System Settings → Privacy & Security → Open Anyway'],
+ja:['日本語','開いてすぐ作図。','無料の2D CAD。登録なし。','Windows版をダウンロード','準備中','','無料','会員登録なし','DXF PDF SVG PNG に書き出し','描きはじめよう。','RiCAD-Setup.exe を開く','警告が出たら「詳細情報」→「実行」','Mac版をダウンロード','RiCAD.dmg を開く','RiCAD を「アプリケーション」へドラッグ。開けないときは「システム設定」→「プライバシーとセキュリティ」→「このまま開く」'],
+zh:['简体中文','打开\n就能画。','免费 2D CAD。无需注册。','下载 Windows 版','即将推出',' · 界面为日语','免费','无需注册','导出 DXF PDF SVG PNG','开始画吧。','打开 RiCAD-Setup.exe','出现警告时：更多信息 → 仍要运行','下载 Mac 版','打开 RiCAD.dmg','将 RiCAD 拖到“应用程序”。无法打开时：系统设置 → 隐私与安全性 → 仍要打开'],
+ko:['한국어','열면 바로\n그린다.','무료 2D CAD. 가입 없음.','Windows용 다운로드','준비 중',' · 앱은 일본어','무료','회원가입 없음','DXF PDF SVG PNG 내보내기','지금 그려 보세요.','RiCAD-Setup.exe 열기','경고가 나오면: 추가 정보 → 실행','Mac용 다운로드','RiCAD.dmg 열기','RiCAD를 응용 프로그램으로 드래그. 열리지 않으면: 시스템 설정 → 개인정보 보호 및 보안 → 그래도 열기'],
+es:['Español','Abre.\nDibuja.','CAD 2D gratis. Sin registro.','Descargar para Windows','Próximamente',' · App en japonés','Gratis','Sin registro','Exporta DXF PDF SVG PNG','Empieza a dibujar.','Abre RiCAD-Setup.exe','¿Aviso de Windows? Más información → Ejecutar de todas formas','Descargar para Mac','Abre RiCAD.dmg','Arrastra RiCAD a Aplicaciones. ¿Bloqueado? Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente'],
+fr:['Français','Ouvrez.\nDessinez.','CAO 2D gratuite. Sans inscription.','Télécharger pour Windows','Bientôt',' · Appli en japonais','Gratuit','Sans inscription','Export DXF PDF SVG PNG','À vous de dessiner.','Ouvrez RiCAD-Setup.exe','Alerte Windows ? Informations complémentaires → Exécuter quand même','Télécharger pour Mac','Ouvrez RiCAD.dmg','Glissez RiCAD dans Applications. Bloqué ? Réglages Système → Confidentialité et sécurité → Ouvrir quand même'],
+de:['Deutsch','Öffnen.\nZeichnen.','Kostenloses 2D-CAD. Ohne Anmeldung.','Für Windows laden','Demnächst',' · App auf Japanisch','Kostenlos','Ohne Anmeldung','Export als DXF PDF SVG PNG','Zeichnen Sie los.','RiCAD-Setup.exe öffnen','Windows-Warnung? Weitere Informationen → Trotzdem ausführen','Für Mac laden','RiCAD.dmg öffnen','RiCAD in „Programme“ ziehen. Blockiert? Systemeinstellungen → Datenschutz & Sicherheit → Dennoch öffnen']},
+K=['','h1','sub','win','soon','ui','z1','z2','z3','end','p1','p2','mac','m1','m2'],sel=$('#lang');
+function get(){try{return localStorage.getItem('lang')}catch(e){}}
+function set(l){document.documentElement.lang=l==='zh'?'zh-Hans':l;sel.value=l;document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=L[l][K.indexOf(e.dataset.t)]});
+ document.title='RiCAD — '+L[l][2]}
+Object.keys(L).forEach(function(k){sel.add(new Option(L[k][0],k))});
+var want=[new URLSearchParams(location.search).get('lang'),get()].concat(navigator.languages||[navigator.language]).map(function(x){return(x||'').slice(0,2).toLowerCase()}).filter(function(x){return L[x]});
+set(want[0]||'en');
+// マウスやタッチで触ったときは白枠を出さない（キーボード操作では出す）
+sel.addEventListener('pointerdown',function(){sel.classList.add('ptr')});sel.addEventListener('blur',function(){if(document.hasFocus())sel.classList.remove('ptr')});
+sel.onchange=function(){try{localStorage.setItem('lang',sel.value)}catch(e){}set(sel.value);size()};
+document.querySelectorAll('.dl').forEach(function(a){a.addEventListener('click',function(){var m=a.classList.contains('mac');$('#pop strong').dataset.t=m?'m1':'p1';$('#pop p').dataset.t=m?'m2':'p2';set(sel.value);$('#pop').hidden=false})});
+$('#pop button').onclick=function(){$('#pop').hidden=true};
+
+/* 最初の画面のアニメ */
+var cv=$('#cv'),g=cv.getContext('2d'),W,H,G=null,PHI=(1+Math.sqrt(5))/2,END=5,HOLD=7.6,LOOP=8.3,t0=0,on=true,done=false,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// ボタンの位置を画素ちょうどに合わせる（端数があると文字だけ丸められて中央からずれる）
+function snap(){document.querySelectorAll('.dls').forEach(function(e){e.style.top='0px';var y=e.getBoundingClientRect().top+scrollY;e.style.top=Math.round(y)-y+'px'})}
+function size(){snap();var d=devicePixelRatio||1,b=cv.getBoundingClientRect(),s=$('.stage').getBoundingClientRect();W=b.width;H=b.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
+ var a=Math.floor(Math.min((s.width-(s.left<100?54:40))/PHI,s.height-84,380));G={a:a,x:s.right-b.left-a*PHI-4,y:s.top-b.top+Math.max(40,(s.height-a)/2)};draw()}
+function seg(x0,y0,x1,y1){g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke()}
+function dot(x,y,r){g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+// 寸法線：両端は丸、そこから図形へ引出線（図形とは少し離す）。(nx,ny)＝図形から外へ向かう向き
+// 始点の引出線 → 寸法線 → 終点の引出線 の順に引き、寸法線が半分を過ぎたら数字がパッと出る
+function ease(q){q=Math.max(0,Math.min(1,q));return q<.5?4*q*q*q:1-Math.pow(2-2*q,3)/2}
+function dim(x0,y0,x1,y1,nx,ny,s,q){if(q<=0)return;var m=G.a<250,I=m?10:20,O=m?38:64,f=m?17:22,a=ease(q/.25),b=ease((q-.18)/.6),c=ease((q-.75)/.25);
+ g.strokeStyle=g.fillStyle='#fff';g.lineWidth=1;seg(x0+nx*I,y0+ny*I,x0+nx*(I+(O-I)*a),y0+ny*(I+(O-I)*a));if(b<=0)return;
+ x0+=nx*O;y0+=ny*O;x1+=nx*O;y1+=ny*O;var ex=x0+(x1-x0)*b,ey=y0+(y1-y0)*b;seg(x0,y0,ex,ey);dot(x0,y0,2.5);dot(ex,ey,2.5);
+ if(c>0)seg(x1,y1,x1-nx*(O-I)*c,y1-ny*(O-I)*c);if(b<.5)return;
+ g.font='400 '+f+'px "Segoe UI","Noto Sans JP","Helvetica Neue",sans-serif';g.textAlign=nx?'right':'center';g.textBaseline='alphabetic';g.fillText(s,(x0+x1)/2+nx*8,(y0+y1)/2+(nx?f*.35:-8))}
+// 0＝いちばん大きい正方形（ロゴの緑）→ 1＝中心（ほぼ白）
+function tone(k){k=Math.pow(k,.8);return'rgb('+[[78,242],[204,253],[191,251]].map(function(c){return Math.round(c[0]+(c[1]-c[0])*k)})+')'}
+/* 黄金比：大きい順に正方形をすっすっと描き、そのあと渦巻きが外から中へひと続きに回る */
+function golden(t){var a=G.a,x=G.x,y=G.y,w=a*PHI,X=x,Y=y,A=w,B=a,n=8,Q=[],i;
+ for(i=0;i<n;i++){var q=Math.min(A,B),d=i%4,sx=d===2?X+A-q:X,sy=d===3?Y+B-q:Y;
+  // [左上x, 左上y, 大きさ, 円弧の中心x, 中心y, 始まりの角度]
+  Q.push([sx,sy,q,d===0||d===3?sx+q:sx,d<2?sy+q:sy,[Math.PI,-Math.PI/2,0,Math.PI/2][d]]);
+  if(d===0){X+=q;A-=q}else if(d===1){Y+=q;B-=q}else if(d===2)A-=q;else B-=q}
+ if(t>1.9){g.fillStyle=tone(1);g.fillRect(X,Y,A,B)}
+ Q.forEach(function(r,i){var p=(t-.15-i*.2)/.42;if(p<=0)return;p=p>=1?1:1-Math.pow(1-p,3);var s=r[2]*p,d=i%4;
+  // 渦の進む向きの角から広げる
+  var ox=d===1||d===2?r[0]+r[2]-s:r[0],oy=d===2||d===3?r[1]+r[2]-s:r[1];if(d===1)ox=r[0];if(d===3)oy=r[1];
+  g.fillStyle=tone(i/n);g.fillRect(ox,oy,s,s);g.strokeStyle='#1f2a30';g.lineWidth=1.25;g.strokeRect(ox,oy,s,s)});
+ var u=Math.max(0,Math.min(1,(t-2.1)/1.7));u=(u<.5?4*u*u*u:1-Math.pow(2-2*u,3)/2)*n;
+ if(u){g.strokeStyle='#1f2a30';g.lineWidth=2;g.lineJoin='round';g.beginPath();for(i=0;i<n&&u>i;i++)g.arc(Q[i][3],Q[i][4],Q[i][2],Q[i][5],Q[i][5]+Math.PI/2*Math.min(1,u-i));g.stroke()}
+ dim(x,y+a,x,y,-1,0,'1',(t-3.6)/.8);dim(x,y,x+w,y,0,-1,'1.618',(t-4.05)/.9)}
+// 描く（〜END）→ 完成を見せる（〜HOLD）→ ふわっと消える（〜LOOP）→ 最初から
+function now(){return still?END:(performance.now()-t0)/1000%LOOP}
+function draw(){var t=now();g.clearRect(0,0,W,H);golden(t);done=t>=END}
+function tick(){if(on){var t=now();if(t<END||!done)draw();cv.style.opacity=t<=HOLD?1:Math.max(0,1-(t-HOLD)/.6)}requestAnimationFrame(tick)}
+// 画面の外にあるあいだは描かない
+new IntersectionObserver(function(e){on=e[e.length-1].isIntersecting}).observe($('.stage'));
+new ResizeObserver(size).observe($('.hero'));t0=performance.now();size();if(!still)tick();if(document.fonts)document.fonts.ready.then(size);
+})();
+</script>
+</body>
+</html>
