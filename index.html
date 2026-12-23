@@ -103,7 +103,8 @@ function get(){try{return localStorage.getItem('lang')}catch(e){}}
 function set(l){document.documentElement.lang=l==='zh'?'zh-Hans':l;sel.value=l;document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=L[l][K.indexOf(e.dataset.t)]});
  document.title='RiCAD — '+L[l][2]}
 Object.keys(L).forEach(function(k){sel.add(new Option(L[k][0],k))});
-var want=[new URLSearchParams(location.search).get('lang'),get()].concat(navigator.languages||[navigator.language]).map(function(x){return(x||'').slice(0,2).toLowerCase()}).filter(function(x){return L[x]});
+// 最初はいつも英語（見る人のPCの言語は見ない）。?lang= の指定と、前に自分で選んだ言語だけを優先する
+var want=[new URLSearchParams(location.search).get('lang'),get()].map(function(x){return(x||'').slice(0,2).toLowerCase()}).filter(function(x){return L[x]});
 set(want[0]||'en');
 // マウスやタッチで触ったときは白枠を出さない（キーボード操作では出す）
 sel.addEventListener('pointerdown',function(){sel.classList.add('ptr')});sel.addEventListener('blur',function(){if(document.hasFocus())sel.classList.remove('ptr')});
