@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,500;125,800&family=Noto+Sans+JP:wght@500;900&family=Noto+Sans+KR:wght@500;900&family=Noto+Sans+SC:wght@500;900&display=swap" rel="stylesheet">
 <style>
-/* 最初の画面で黄金比の作図が自動で進む。特徴の3つはチェックマークと言葉だけのカード。動きはつけない。背景は全面が黒に薄いグリッドで、黒背景用のロゴを載せる。アクセントは緑だけ（赤はロゴの中だけ） */
+/* 最初の画面で黄金比の作図が自動で進む。特徴の3つはチェックマークと言葉だけのカード。動きはつけない。背景は全面が黒に薄いグリッドで、黒背景用のロゴを載せる。アクセントは緑だけ（赤はロゴと作図カーソルだけ） */
 :root{color-scheme:light;--teal:#4eccbf;--mint:#8bdfd6;--ink:#1f2a30;--white:#fff;--bg:#0e1315;--cjk:"Noto Sans JP";
  --f:Archivo,var(--cjk),"Yu Gothic UI","Hiragino Sans","Segoe UI",sans-serif;--g:clamp(18px,4vw,56px)}
 :lang(ko){--cjk:"Noto Sans KR","Malgun Gothic"}:lang(zh){--cjk:"Noto Sans SC","Microsoft YaHei"}
@@ -112,7 +112,7 @@ document.querySelectorAll('.dl').forEach(function(a){a.addEventListener('click',
 $('#pop button').onclick=function(){$('#pop').hidden=true};
 
 /* 最初の画面のアニメ */
-var cv=$('#cv'),g=cv.getContext('2d'),W,H,G=null,PHI=(1+Math.sqrt(5))/2,END=5,HOLD=7.6,LOOP=8.3,t0=0,on=true,done=false,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var cv=$('#cv'),g=cv.getContext('2d'),W,H,G=null,PHI=(1+Math.sqrt(5))/2,END=7.3,HOLD=9.8,LOOP=10.5,t0=0,on=true,done=false,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // ボタンの位置を画素ちょうどに合わせる（端数があると文字だけ丸められて中央からずれる）
 function snap(){document.querySelectorAll('.dls').forEach(function(e){e.style.top='0px';var y=e.getBoundingClientRect().top+scrollY;e.style.top=Math.round(y)-y+'px'})}
 function size(){snap();var d=devicePixelRatio||1,b=cv.getBoundingClientRect(),s=$('.stage').getBoundingClientRect();W=b.width;H=b.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
@@ -122,27 +122,35 @@ function dot(x,y,r){g.beginPath();g.arc(x,y,r,0,7);g.fill()}
 // 寸法線：両端は丸、そこから図形へ引出線（図形とは少し離す）。(nx,ny)＝図形から外へ向かう向き
 // 始点の引出線 → 寸法線 → 終点の引出線 の順に引き、寸法線が半分を過ぎたら数字がパッと出る
 function ease(q){q=Math.max(0,Math.min(1,q));return q<.5?4*q*q*q:1-Math.pow(2-2*q,3)/2}
-function dim(x0,y0,x1,y1,nx,ny,s,q){if(q<=0)return;var m=G.a<250,I=m?10:20,O=m?38:64,f=m?17:22,a=ease(q/.25),b=ease((q-.18)/.6),c=ease((q-.75)/.25);
+function dim(x0,y0,x1,y1,nx,ny,s,q){if(q<0)return;var m=G.a<250,I=m?10:20,O=m?38:64,f=m?17:22,a=ease(q/.2),b=ease((q-.2)/.6),c=ease((q-.8)/.2);
+ if(q<1)C=c>0?[x1+nx*(O-(O-I)*c),y1+ny*(O-(O-I)*c)]:[x0+(x1-x0)*b+nx*(I+(O-I)*a),y0+(y1-y0)*b+ny*(I+(O-I)*a)];
  g.strokeStyle=g.fillStyle='#fff';g.lineWidth=1;seg(x0+nx*I,y0+ny*I,x0+nx*(I+(O-I)*a),y0+ny*(I+(O-I)*a));if(b<=0)return;
  x0+=nx*O;y0+=ny*O;x1+=nx*O;y1+=ny*O;var ex=x0+(x1-x0)*b,ey=y0+(y1-y0)*b;seg(x0,y0,ex,ey);dot(x0,y0,2.5);dot(ex,ey,2.5);
  if(c>0)seg(x1,y1,x1-nx*(O-I)*c,y1-ny*(O-I)*c);if(b<.5)return;
  g.font='400 '+f+'px "Segoe UI","Noto Sans JP","Helvetica Neue",sans-serif';g.textAlign=nx?'right':'center';g.textBaseline='alphabetic';g.fillText(s,(x0+x1)/2+nx*8,(y0+y1)/2+(nx?f*.35:-8))}
 // 0＝いちばん大きい正方形（ロゴの緑）→ 1＝中心（ほぼ白）
 function tone(k){k=Math.pow(k,.8);return'rgb('+[[78,242],[204,253],[191,251]].map(function(c){return Math.round(c[0]+(c[1]-c[0])*k)})+')'}
-/* 黄金比：大きい順に正方形をすっすっと描き、そのあと渦巻きが外から中へひと続きに回る */
-function golden(t){var a=G.a,x=G.x,y=G.y,w=a*PHI,X=x,Y=y,A=w,B=a,n=8,Q=[],i;
+/* 作図カーソル（ロゴの赤）。C＝いま描いている線の先。描く手順のすきまは move で次の始点へ移る */
+var C=null,T=[.4];for(var k=0;k<8;k++)T.push(T[k]+.5*Math.pow(.82,k));
+function move(t,a,b,p,q){if(t>=a&&t<b){var e=ease((t-a)/(b-a));C=[p[0]+(q[0]-p[0])*e,p[1]+(q[1]-p[1])*e]}}
+function cursor(t){var o=Math.min(t/.25,(END-t)/.3);if(!C||o<=0)return;g.save();g.globalAlpha=Math.min(1,o);g.translate(C[0],C[1]);if(G.a<250)g.scale(.85,.85);
+ g.beginPath();g.moveTo(0,0);g.lineTo(6.6,19.500);g.lineTo(10.200,10.200);g.lineTo(19.500,6.600);g.closePath();g.lineJoin='round';g.strokeStyle='#fff';g.lineWidth=4.500;g.stroke();g.fillStyle=g.strokeStyle='#ed5262';g.lineWidth=1.500;g.fill();g.stroke();g.restore()}
+/* 黄金比：カーソルが対角線に引いて大きい順に正方形を描き（終点が次の始点になる）、始点に戻って渦巻きを外から中へひと続きに描き、最後に寸法線を引く */
+function golden(t){var a=G.a,x=G.x,y=G.y,w=a*PHI,X=x,Y=y,A=w,B=a,n=8,Q=[],i,S=[x,y+a],z,e;C=null;
  for(i=0;i<n;i++){var q=Math.min(A,B),d=i%4,sx=d===2?X+A-q:X,sy=d===3?Y+B-q:Y;
   // [左上x, 左上y, 大きさ, 円弧の中心x, 中心y, 始まりの角度]
   Q.push([sx,sy,q,d===0||d===3?sx+q:sx,d<2?sy+q:sy,[Math.PI,-Math.PI/2,0,Math.PI/2][d]]);
   if(d===0){X+=q;A-=q}else if(d===1){Y+=q;B-=q}else if(d===2)A-=q;else B-=q}
- if(t>1.9){g.fillStyle=tone(1);g.fillRect(X,Y,A,B)}
- Q.forEach(function(r,i){var p=(t-.15-i*.2)/.42;if(p<=0)return;p=p>=1?1:1-Math.pow(1-p,3);var s=r[2]*p,d=i%4;
-  // 渦の進む向きの角から広げる
-  var ox=d===1||d===2?r[0]+r[2]-s:r[0],oy=d===2||d===3?r[1]+r[2]-s:r[1];if(d===1)ox=r[0];if(d===3)oy=r[1];
+ if(t>T[n]){g.fillStyle=tone(1);g.fillRect(X,Y,A,B)}
+ Q.forEach(function(r,i){var p=(t-T[i])/(T[i+1]-T[i]);if(p<0)return;p=(1-Math.cos(Math.PI*Math.min(1,p)))/2;var s=r[2]*p,d=i%4,l=d===2||d===3,u=d===0||d===3;
+  // 引き始めの角：左下 → 左上 → 右上 → 右下
+  var ox=l?r[0]+r[2]-s:r[0],oy=u?r[1]+r[2]-s:r[1];C=[l?ox:ox+s,u?oy:oy+s];
   g.fillStyle=tone(i/n);g.fillRect(ox,oy,s,s);g.strokeStyle='#1f2a30';g.lineWidth=1.25;g.strokeRect(ox,oy,s,s)});
- var u=Math.max(0,Math.min(1,(t-2.1)/1.7));u=(u<.5?4*u*u*u:1-Math.pow(2-2*u,3)/2)*n;
- if(u){g.strokeStyle='#1f2a30';g.lineWidth=2;g.lineJoin='round';g.beginPath();for(i=0;i<n&&u>i;i++)g.arc(Q[i][3],Q[i][4],Q[i][2],Q[i][5],Q[i][5]+Math.PI/2*Math.min(1,u-i));g.stroke()}
- dim(x,y+a,x,y,-1,0,'1',(t-3.6)/.8);dim(x,y,x+w,y,0,-1,'1.618',(t-4.05)/.9)}
+ z=C;move(t,0,T[0],[x+a*.3,y+a+34],S);if(z)move(t,T[n],2.95,z,S);
+ var u=ease((t-2.95)/1.7)*n;
+ if(u){g.strokeStyle='#1f2a30';g.lineWidth=2;g.lineJoin='round';g.beginPath();for(i=0;i<n&&u>i;i++){e=Q[i][5]+Math.PI/2*Math.min(1,u-i);g.arc(Q[i][3],Q[i][4],Q[i][2],Q[i][5],e);C=[Q[i][3]+Q[i][2]*Math.cos(e),Q[i][4]+Q[i][2]*Math.sin(e)]}g.stroke()}
+ var I=a<250?10:20;z=C;if(z)move(t,4.65,5,z,[x-I,y+a]);
+ dim(x,y+a,x,y,-1,0,'1',(t-5)/.85);move(t,5.85,6,[x-I,y],[x,y-I]);dim(x,y,x+w,y,0,-1,'1.618',(t-6)/.95);if(t>=6.95)C=[x+w,y-I];cursor(t)}
 // 描く（〜END）→ 完成を見せる（〜HOLD）→ ふわっと消える（〜LOOP）→ 最初から
 function now(){return still?END:(performance.now()-t0)/1000%LOOP}
 function draw(){var t=now();g.clearRect(0,0,W,H);golden(t);done=t>=END}
