@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="104mm" height="78mm" viewBox="0 0 5200 3900">
+<!-- 縮尺 1:50 / 単位 mm -->
+<rect width="100%" height="100%" fill="#fff"/>
+<g id="レイヤ-1">
+<polygon points="905,310 2155,310 2155,160 905,160" stroke="#1f2a30" stroke-width="25" stroke-opacity="1" fill="#1f2a30" fill-opacity="1"/>
+<polygon points="3805,310 4845,310 4845,160 3805,160" stroke="#1f2a30" stroke-width="25" stroke-opacity="1" fill="#1f2a30" fill-opacity="1"/>
+<polygon points="2155,310 3805,310 3805,160 2155,160" stroke="#000000" stroke-width="9" stroke-opacity="1" fill="none" fill-opacity="1"/>
+<line x1="2155" y1="235" x2="3805" y2="235" stroke="#000000" stroke-width="9" stroke-opacity="1" fill="none" fill-opacity="1"/>
+<polygon points="905,3190 1455,3190 1455,3040 905,3040" stroke="#1f2a30" stroke-width="25" stroke-opacity="1" fill="#1f2a30" fill-opacity="1"/>
+<polygon points="2255,3190 4845,3190 4845,3040 2255,3040" stroke="#1f2a30" stroke-width="25" stroke-opacity="1" fill="#1f2a30" fill-opacity="1"/>
+<polygon points="905,3040 1055,3040 1055,310 905,310" stroke="#1f2a30" stroke-width="25" stroke-opacity="1" fill="#1f2a30" fill-opacity="1"/>
+<polygon points="4695,3040 4845,3040 4845,310 4695,310" stroke="#1f2a30" stroke-width="25" stroke-opacity="1" fill="#1f2a30" fill-opacity="1"/>
+<line x1="1455" y1="3040" x2="1455" y2="2240" stroke="#000000" stroke-width="12.5" stroke-opacity="1" fill="none" fill-opacity="1"/>
+<path d="M2255 3040A800 800 0 0 0 1455 2240" stroke="#000000" stroke-width="9" stroke-opacity="1" fill="none" fill-opacity="1"/>
+<polygon points="3645,2360 4645,2360 4645,360 3645,360" stroke="#000000" stroke-width="12.5" stroke-opacity="1" fill="#dff5f2" fill-opacity="1"/>
+<polygon points="4465,810 4485.7,807.3 4505,799.3 4521.6,786.6 4534.3,770 4542.3,750.7 4545,730 4545,530 4542.3,509.3 4534.3,490 4521.6,473.4 4505,460.7 4485.7,452.7 4465,450 3825,450 3804.3,452.7 3785,460.7 3768.4,473.4 3755.7,490 3747.7,509.3 3745,530 3745,730 3747.7,750.7 3755.7,770 3768.4,786.6 3785,799.3 3804.3,807.3 3825,810" stroke="#000000" stroke-width="12.5" stroke-opacity="1" fill="#dff5f2" fill-opacity="1"/>
+<line x1="3645" y1="1010" x2="4645" y2="1010" stroke="#000000" stroke-width="9" stroke-opacity="1" fill="none" fill-opacity="1"/>
+<polygon points="1105,960 2305,960 2305,360 1105,360" stroke="#000000" stroke-width="12.5" stroke-opacity="1" fill="#dff5f2" fill-opacity="1"/>
+<polygon points="1835,1400 1858.3,1396.9 1880,1387.9 1898.6,1373.6 1912.9,1355 1921.9,1333.3 1925,1310 1925,1050 1921.9,1026.7 1912.9,1005 1898.6,986.4 1880,972.1 1858.3,963.1 1835,960 1575,960 1551.7,963.1 1530,972.1 1511.4,986.4 1497.1,1005 1488.1,1026.7 1485,1050 1485,1310 1488.1,1333.3 1497.1,1355 1511.4,1373.6 1530,1387.9 1551.7,1396.9 1575,1400" stroke="#000000" stroke-width="12.5" stroke-opacity="1" fill="#dff5f2" fill-opacity="1"/>
+<g stroke="#000000" stroke-width="9"><path d="M1055 3040L1055 3690M4695 3040L4695 3690M1055 3690L4695 3690" fill="none"/><circle cx="1055" cy="3690" r="22.5" fill="#000000" stroke="none"/><circle cx="4695" cy="3690" r="22.5" fill="#000000" stroke="none"/><text x="2875" y="3690" dy="-15" font-size="125" text-anchor="middle" stroke="none" fill="#000000" transform="rotate(0 2875 3690)" font-family="Arial, MS Gothic, sans-serif">3640</text></g>
+<g stroke="#000000" stroke-width="9"><path d="M1055 3040L505 3040M1055 310L505 310M505 3040L505 310" fill="none"/><circle cx="505" cy="3040" r="22.5" fill="#000000" stroke="none"/><circle cx="505" cy="310" r="22.5" fill="#000000" stroke="none"/><text x="505" y="1675" dy="-15" font-size="125" text-anchor="middle" stroke="none" fill="#000000" transform="rotate(-90 505 1675)" font-family="Arial, MS Gothic, sans-serif">2730</text></g>
+</g>
+</svg>
