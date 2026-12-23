@@ -52,14 +52,19 @@ svg.os{width:20px;height:20px;flex:none;fill:currentColor}svg.os.ap{width:26px;h
 .card{display:flex;align-items:center;justify-content:center;gap:clamp(10px,.95vw,16px);min-width:0;padding:clamp(22px,2.4vw,36px) clamp(14px,1.5vw,26px);border-radius:clamp(18px,1.8vw,26px);background:#1a2226;color:#fff}
 .card svg{flex:none;display:block;overflow:visible;width:clamp(24px,1.9vw,30px);aspect-ratio:1;fill:var(--teal)}.card path{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .card p{min-width:0;word-break:keep-all;font-size:clamp(15px,1.28vw,22px);line-height:1.35}
+.ai{position:relative;z-index:2;max-width:calc(1500px + 2*var(--g));margin:auto;padding:0 var(--g) clamp(56px,8vw,120px)}
+.ai ol{list-style:none;margin:0 0 clamp(22px,2.4vw,34px);padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
+.ai li{display:flex;align-items:center;gap:clamp(12px,1.1vw,18px);min-width:0;padding:clamp(20px,2vw,32px) clamp(16px,1.6vw,28px);border-radius:clamp(18px,1.8vw,26px);background:#1a2226;font-size:clamp(15px,1.28vw,20px);line-height:1.4}
+.ai b{flex:none;font-weight:800;font-size:clamp(26px,2.4vw,38px);line-height:1;color:var(--teal)}.ai li span{min-width:0;overflow-wrap:anywhere}:lang(ja) .ai li span,:lang(ko) .ai li span{word-break:auto-phrase}
+.ai .meta{max-width:64em;color:#ffffffc4}.mcp svg{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .end{position:relative;z-index:2;color:#fff;padding:clamp(24px,3vw,48px) var(--g) 28px}
-.end h2{font-weight:800;font-size:clamp(36px,5vw,84px);line-height:1;letter-spacing:-.045em;margin-bottom:34px;text-wrap:balance}
+.end h2,.ai h2{font-weight:800;font-size:clamp(36px,5vw,84px);line-height:1;letter-spacing:-.045em;margin-bottom:34px;text-wrap:balance}
 footer img{display:block;height:44px;width:auto;margin-left:-7px}
 footer{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px 28px;font-size:13px;margin-top:clamp(56px,8vw,120px)}
 #pop{position:fixed;z-index:9;right:20px;bottom:20px;width:min(400px,calc(100vw - 40px));background:#fff;color:var(--ink);border-radius:18px;padding:22px 56px 22px 24px;box-shadow:0 16px 50px #0006}
 #pop[hidden]{display:none}#pop strong{display:block;font-weight:800;font-size:20px;line-height:1.35}#pop p{font-size:14px;margin-top:8px}
 #pop button{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;border-radius:50%;padding:0;display:grid;place-items:center;background:none;cursor:pointer;color:inherit}#pop svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-@media(max-width:960px){.bento{grid-template-columns:1fr}.card{justify-content:flex-start;padding:22px;gap:16px}.card p{font-size:18px}}
+@media(max-width:960px){.bento,.ai ol{grid-template-columns:1fr}.ai li{padding:20px 22px;font-size:17px}.ai b{width:1em}.card{justify-content:flex-start;padding:22px;gap:16px}.card p{font-size:18px}}
 @media(max-width:760px){:lang(ja) h1{font-size:11.4vw}.lead{grid-template-columns:1fr}.stage{min-height:300px}.dls>*{flex:1 1 100%;justify-content:center}}
 @media(max-width:420px){.dl,.soon{padding:12px 14px;gap:10px;font-size:clamp(15px,4.4vw,18px)}}
 </style>
@@ -83,22 +88,31 @@ Draw.</h1>
  <div class="card"><svg viewBox="-1 -1 26 26" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M7 12l3.400 3.400L17 8.600"/></svg><p data-t="z2">No sign-up</p></div>
  <div class="card"><svg viewBox="-1 -1 26 26" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M7 12l3.400 3.400L17 8.600"/></svg><p data-t="z3">Exports DXF PDF SVG PNG</p></div>
 </div></div>
+<section class="ai"><h2 data-t="ch">Just ask Claude.</h2>
+ <ol>
+ <li><b>1</b><span data-t="c1">Install RiCAD and open it</span></li>
+ <li><b>2</b><span data-t="c2">Double-click RiCAD.mcpb</span></li>
+ <li><b>3</b><span data-t="c3">Ask Claude: “Draw a bedroom in RiCAD”</span></li>
+ </ol>
+ <div class="dls"><a class="dl mcp" href="https://github.com/zoukun-design/ricad-download/releases/latest/download/RiCAD.mcpb" download><svg class="os" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6.500 10L12 15.500 17.500 10M4 20.500h16"/></svg><span data-t="cb">Download for Claude</span></a></div>
+ <p class="meta" data-t="cn">Needs the Claude desktop app (Windows / Mac). Drawings and images of them are sent to Claude. Always check the dimensions.</p>
+</section>
 <div class="end"><h2 data-t="end">Start drawing.</h2>
  <div class="dls"><a class="dl" href="https://github.com/zoukun-design/ricad-download/releases/latest/download/RiCAD-Setup.exe" download><svg class="os"><use href="#w"/></svg><span data-t="win">Download for Windows</span></a><!--mac--><a class="dl mac" href="https://github.com/zoukun-design/ricad-download/releases/latest/download/RiCAD.dmg" download><svg class="os ap"><use href="#m"/></svg><span data-t="mac">Download for Mac</span></a><!--/mac--></div>
- <footer><img src="img/logo_dark.svg?6" alt="RiCAD" width="174" height="44"><span><span data-v="version">0.55.0</span></span></footer>
+ <footer><img src="img/logo_dark.svg?6" alt="RiCAD" width="174" height="44"><span><span data-v="version">0.56.0</span></span></footer>
 </div>
 <div id="pop" role="status" hidden><strong data-t="p1"></strong><p data-t="p2"></p><button aria-label="Close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div>
 <script>
 (function(){
 var $=function(s){return document.querySelector(s)},L={
-en:['English','Open it.\nDraw.','Free 2D CAD. No sign-up.','Download for Windows','Coming soon',' · App in Japanese','Free','No sign-up','Exports DXF PDF SVG PNG','Start drawing.','Open RiCAD-Setup.exe','Windows warning? More info → Run anyway','Download for Mac','Open RiCAD.dmg','Drag RiCAD to Applications. Blocked? System Settings → Privacy & Security → Open Anyway'],
-ja:['日本語','開いてすぐ作図。','無料の2D CAD。登録なし。','Windows版をダウンロード','準備中','','無料','会員登録なし','DXF PDF SVG PNG に書き出し','描きはじめよう。','RiCAD-Setup.exe を開く','警告が出たら「詳細情報」→「実行」','Mac版をダウンロード','RiCAD.dmg を開く','RiCAD を「アプリケーション」へドラッグ。開けないときは「システム設定」→「プライバシーとセキュリティ」→「このまま開く」'],
-zh:['简体中文','打开\n就能画。','免费 2D CAD。无需注册。','下载 Windows 版','即将推出',' · 界面为日语','免费','无需注册','导出 DXF PDF SVG PNG','开始画吧。','打开 RiCAD-Setup.exe','出现警告时：更多信息 → 仍要运行','下载 Mac 版','打开 RiCAD.dmg','将 RiCAD 拖到“应用程序”。无法打开时：系统设置 → 隐私与安全性 → 仍要打开'],
-ko:['한국어','열면 바로\n그린다.','무료 2D CAD. 가입 없음.','Windows용 다운로드','준비 중',' · 앱은 일본어','무료','회원가입 없음','DXF PDF SVG PNG 내보내기','지금 그려 보세요.','RiCAD-Setup.exe 열기','경고가 나오면: 추가 정보 → 실행','Mac용 다운로드','RiCAD.dmg 열기','RiCAD를 응용 프로그램으로 드래그. 열리지 않으면: 시스템 설정 → 개인정보 보호 및 보안 → 그래도 열기'],
-es:['Español','Abre.\nDibuja.','CAD 2D gratis. Sin registro.','Descargar para Windows','Próximamente',' · App en japonés','Gratis','Sin registro','Exporta DXF PDF SVG PNG','Empieza a dibujar.','Abre RiCAD-Setup.exe','¿Aviso de Windows? Más información → Ejecutar de todas formas','Descargar para Mac','Abre RiCAD.dmg','Arrastra RiCAD a Aplicaciones. ¿Bloqueado? Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente'],
-fr:['Français','Ouvrez.\nDessinez.','CAO 2D gratuite. Sans inscription.','Télécharger pour Windows','Bientôt',' · Appli en japonais','Gratuit','Sans inscription','Export DXF PDF SVG PNG','À vous de dessiner.','Ouvrez RiCAD-Setup.exe','Alerte Windows ? Informations complémentaires → Exécuter quand même','Télécharger pour Mac','Ouvrez RiCAD.dmg','Glissez RiCAD dans Applications. Bloqué ? Réglages Système → Confidentialité et sécurité → Ouvrir quand même'],
-de:['Deutsch','Öffnen.\nZeichnen.','Kostenloses 2D-CAD. Ohne Anmeldung.','Für Windows laden','Demnächst',' · App auf Japanisch','Kostenlos','Ohne Anmeldung','Export als DXF PDF SVG PNG','Zeichnen Sie los.','RiCAD-Setup.exe öffnen','Windows-Warnung? Weitere Informationen → Trotzdem ausführen','Für Mac laden','RiCAD.dmg öffnen','RiCAD in „Programme“ ziehen. Blockiert? Systemeinstellungen → Datenschutz & Sicherheit → Dennoch öffnen']},
-K=['','h1','sub','win','soon','ui','z1','z2','z3','end','p1','p2','mac','m1','m2'],sel=$('#lang');
+en:['English','Open it.\nDraw.','Free 2D CAD. No sign-up.','Download for Windows','Coming soon',' · App in Japanese','Free','No sign-up','Exports DXF PDF SVG PNG','Start drawing.','Open RiCAD-Setup.exe','Windows warning? More info → Run anyway','Download for Mac','Open RiCAD.dmg','Drag RiCAD to Applications. Blocked? System Settings → Privacy & Security → Open Anyway','Just ask Claude.','Install RiCAD and open it','Double-click RiCAD.mcpb','Ask Claude: “Draw a bedroom in RiCAD”','Download for Claude','Needs the Claude desktop app (Windows / Mac). Drawings and images of them are sent to Claude. Always check the dimensions.','Open RiCAD.mcpb','Not opening? Claude → Settings → Extensions → Advanced settings → Install Extension'],
+ja:['日本語','開いてすぐ作図。','無料の2D CAD。登録なし。','Windows版をダウンロード','準備中','','無料','会員登録なし','DXF PDF SVG PNG に書き出し','描きはじめよう。','RiCAD-Setup.exe を開く','警告が出たら「詳細情報」→「実行」','Mac版をダウンロード','RiCAD.dmg を開く','RiCAD を「アプリケーション」へドラッグ。開けないときは「システム設定」→「プライバシーとセキュリティ」→「このまま開く」','Claudeに話して作図。','RiCADを入れて起動','RiCAD.mcpbをダブルクリック','Claudeに「RiCADで6畳の部屋を描いて」','Claude用をダウンロード','Claudeデスクトップアプリ（Windows / Mac）が必要です。図面の内容と画像はClaudeに送られます。寸法は必ず確認してください。','RiCAD.mcpb を開く','開けないときは Claude の「設定」→「拡張機能」→「詳細設定」→「拡張機能をインストール」'],
+zh:['简体中文','打开\n就能画。','免费 2D CAD。无需注册。','下载 Windows 版','即将推出',' · 界面为日语','免费','无需注册','导出 DXF PDF SVG PNG','开始画吧。','打开 RiCAD-Setup.exe','出现警告时：更多信息 → 仍要运行','下载 Mac 版','打开 RiCAD.dmg','将 RiCAD 拖到“应用程序”。无法打开时：系统设置 → 隐私与安全性 → 仍要打开','告诉 Claude 就能画。','安装并打开 RiCAD','双击 RiCAD.mcpb','对 Claude 说“用 RiCAD 画一间卧室”','下载 Claude 扩展','需要 Claude 桌面应用（Windows / Mac）。图纸内容和图像会发送给 Claude。请务必核对尺寸。','打开 RiCAD.mcpb','无法打开时：Claude → 设置 → 扩展 → 高级设置 → 安装扩展'],
+ko:['한국어','열면 바로\n그린다.','무료 2D CAD. 가입 없음.','Windows용 다운로드','준비 중',' · 앱은 일본어','무료','회원가입 없음','DXF PDF SVG PNG 내보내기','지금 그려 보세요.','RiCAD-Setup.exe 열기','경고가 나오면: 추가 정보 → 실행','Mac용 다운로드','RiCAD.dmg 열기','RiCAD를 응용 프로그램으로 드래그. 열리지 않으면: 시스템 설정 → 개인정보 보호 및 보안 → 그래도 열기','Claude에게 말하면 그려집니다.','RiCAD를 설치하고 실행','RiCAD.mcpb 더블클릭','Claude에게 “RiCAD로 침실을 그려 줘”','Claude용 다운로드','Claude 데스크톱 앱(Windows / Mac)이 필요합니다. 도면 내용과 이미지는 Claude로 전송됩니다. 치수는 반드시 확인하세요.','RiCAD.mcpb 열기','열리지 않으면: Claude → 설정 → 확장 프로그램 → 고급 설정 → 확장 프로그램 설치'],
+es:['Español','Abre.\nDibuja.','CAD 2D gratis. Sin registro.','Descargar para Windows','Próximamente',' · App en japonés','Gratis','Sin registro','Exporta DXF PDF SVG PNG','Empieza a dibujar.','Abre RiCAD-Setup.exe','¿Aviso de Windows? Más información → Ejecutar de todas formas','Descargar para Mac','Abre RiCAD.dmg','Arrastra RiCAD a Aplicaciones. ¿Bloqueado? Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente','Pídeselo a Claude.','Instala RiCAD y ábrelo','Haz doble clic en RiCAD.mcpb','Dile a Claude: «Dibuja un dormitorio en RiCAD»','Descargar para Claude','Requiere la app de escritorio de Claude (Windows / Mac). Los dibujos y sus imágenes se envían a Claude. Comprueba siempre las medidas.','Abre RiCAD.mcpb','¿No se abre? Claude → Configuración → Extensiones → Configuración avanzada → Instalar extensión'],
+fr:['Français','Ouvrez.\nDessinez.','CAO 2D gratuite. Sans inscription.','Télécharger pour Windows','Bientôt',' · Appli en japonais','Gratuit','Sans inscription','Export DXF PDF SVG PNG','À vous de dessiner.','Ouvrez RiCAD-Setup.exe','Alerte Windows ? Informations complémentaires → Exécuter quand même','Télécharger pour Mac','Ouvrez RiCAD.dmg','Glissez RiCAD dans Applications. Bloqué ? Réglages Système → Confidentialité et sécurité → Ouvrir quand même','Demandez à Claude.','Installez RiCAD et ouvrez-le','Double-cliquez sur RiCAD.mcpb','Dites à Claude : « Dessine une chambre dans RiCAD »','Télécharger pour Claude','Nécessite l’appli de bureau Claude (Windows / Mac). Les dessins et leurs images sont envoyés à Claude. Vérifiez toujours les cotes.','Ouvrez RiCAD.mcpb','Rien ne s’ouvre ? Claude → Paramètres → Extensions → Paramètres avancés → Installer l’extension'],
+de:['Deutsch','Öffnen.\nZeichnen.','Kostenloses 2D-CAD. Ohne Anmeldung.','Für Windows laden','Demnächst',' · App auf Japanisch','Kostenlos','Ohne Anmeldung','Export als DXF PDF SVG PNG','Zeichnen Sie los.','RiCAD-Setup.exe öffnen','Windows-Warnung? Weitere Informationen → Trotzdem ausführen','Für Mac laden','RiCAD.dmg öffnen','RiCAD in „Programme“ ziehen. Blockiert? Systemeinstellungen → Datenschutz & Sicherheit → Dennoch öffnen','Sagen Sie es Claude.','RiCAD installieren und öffnen','RiCAD.mcpb doppelklicken','Claude bitten: „Zeichne ein Schlafzimmer in RiCAD“','Für Claude laden','Benötigt die Claude-Desktop-App (Windows / Mac). Zeichnungen und Bilder davon werden an Claude gesendet. Maße immer prüfen.','RiCAD.mcpb öffnen','Öffnet nicht? Claude → Einstellungen → Erweiterungen → Erweiterte Einstellungen → Erweiterung installieren']},
+K=['','h1','sub','win','soon','ui','z1','z2','z3','end','p1','p2','mac','m1','m2','ch','c1','c2','c3','cb','cn','q1','q2'],sel=$('#lang');
 function get(){try{return localStorage.getItem('lang')}catch(e){}}
 function set(l){document.documentElement.lang=l==='zh'?'zh-Hans':l;sel.value=l;document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=L[l][K.indexOf(e.dataset.t)]});
  document.title='RiCAD — '+L[l][2]}
@@ -109,7 +123,7 @@ set(want[0]||'en');
 // マウスやタッチで触ったときは白枠を出さない（キーボード操作では出す）
 sel.addEventListener('pointerdown',function(){sel.classList.add('ptr')});sel.addEventListener('blur',function(){if(document.hasFocus())sel.classList.remove('ptr')});
 sel.onchange=function(){try{localStorage.setItem('lang',sel.value)}catch(e){}set(sel.value);size()};
-document.querySelectorAll('.dl').forEach(function(a){a.addEventListener('click',function(){var m=a.classList.contains('mac');$('#pop strong').dataset.t=m?'m1':'p1';$('#pop p').dataset.t=m?'m2':'p2';set(sel.value);$('#pop').hidden=false})});
+document.querySelectorAll('.dl').forEach(function(a){a.addEventListener('click',function(){var c=a.classList,k=c.contains('mcp')?'q':c.contains('mac')?'m':'p';$('#pop strong').dataset.t=k+'1';$('#pop p').dataset.t=k+'2';set(sel.value);$('#pop').hidden=false})});
 $('#pop button').onclick=function(){$('#pop').hidden=true};
 
 /* 最初の画面のアニメ */
